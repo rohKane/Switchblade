@@ -20,6 +20,24 @@ Have a game on a second Steam account (like EA / F1 titles that don't support St
 
 **Switchblade** auto-detects your Steam accounts and installed games, maps each game to its owner automatically, and creates smart **Windows Search / Desktop shortcuts**. Press **`Win`**, type the game name, hit **Enter** — Switchblade quietly switches Steam in the background (`-silent`), boots your game, and exits immediately (**0 MB RAM while gaming**).
 
+<p align="center">
+  <img src="docs/screenshots/library.png" alt="Switchblade Library View" width="100%" />
+</p>
+
+<details>
+  <summary><strong>More screenshots (Accounts, Smart Shortcuts, Settings)</strong></summary>
+  <br />
+  <p align="center">
+    <img src="docs/screenshots/accounts.png" alt="Switchblade Steam Accounts" width="100%" />
+  </p>
+  <p align="center">
+    <img src="docs/screenshots/shortcuts.png" alt="Switchblade Smart Shortcuts" width="100%" />
+  </p>
+  <p align="center">
+    <img src="docs/screenshots/settings.png" alt="Switchblade Settings" width="100%" />
+  </p>
+</details>
+
 ---
 
 ## Features
