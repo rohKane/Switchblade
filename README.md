@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Switchblade logo" />
-  <h1>Switchblade</h1>
-  <p><strong>Zero-friction Steam account switcher &amp; smart Windows Search game launcher.</strong></p>
+  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Switchblade — Automatic Steam Account Switcher logo" />
+  <h1>Switchblade — Automatic Steam Account Switcher</h1>
+  <p><strong>Per-game multi-account Steam switcher &amp; smart Windows Search launcher for Windows 10/11.</strong></p>
 
   <p>
     <a href="https://github.com/rohKane/Switchblade/releases/latest">
@@ -16,68 +16,68 @@
   </p>
 </div>
 
-Have a game on a second Steam account (like EA / F1 titles that don't support Steam Family Sharing) and tired of manually switching accounts every time you want to play?
+Tired of manually logging out and switching Steam accounts every time you want to play a game owned on an alt account — especially **EA / F1 / Rockstar titles that opt out of Steam Family Sharing**?
 
-**Switchblade** auto-detects your Steam accounts and installed games, maps each game to its owner automatically, and creates smart **Windows Search / Desktop shortcuts**. Press **`Win`**, type the game name, hit **Enter** — Switchblade quietly switches Steam in the background (`-silent`), boots your game, and exits immediately (**0 MB RAM while gaming**).
+**Switchblade** is a free, open-source, portable **Windows Steam account switcher** built in Rust + Tauri (`~4 MB`). It automatically detects your Steam accounts and installed games, maps each game to its owner from Steam's local manifests, and creates smart **Windows Search & Desktop shortcuts**. Press **`Win`**, type any game name, hit **Enter** — Switchblade silently switches Steam (`-silent`), boots your game, and exits immediately (**0 MB RAM while gaming**).
 
 <p align="center">
-  <img src="docs/screenshots/library.png" alt="Switchblade Library View" width="100%" />
+  <img src="docs/screenshots/library.png" alt="Switchblade Steam Account Switcher — Library View" width="100%" />
 </p>
 
 <details>
-  <summary><strong>More screenshots (Accounts, Smart Shortcuts, Settings)</strong></summary>
+  <summary><strong>More screenshots (Steam Accounts, Smart Shortcuts, Settings)</strong></summary>
   <br />
   <p align="center">
-    <img src="docs/screenshots/accounts.png" alt="Switchblade Steam Accounts" width="100%" />
+    <img src="docs/screenshots/accounts.png" alt="Switchblade — Multi-Account Steam Switcher View" width="100%" />
   </p>
   <p align="center">
-    <img src="docs/screenshots/shortcuts.png" alt="Switchblade Smart Shortcuts" width="100%" />
+    <img src="docs/screenshots/shortcuts.png" alt="Switchblade — Windows Search Smart Shortcuts" width="100%" />
   </p>
   <p align="center">
-    <img src="docs/screenshots/settings.png" alt="Switchblade Settings" width="100%" />
+    <img src="docs/screenshots/settings.png" alt="Switchblade — Silent Switch and Tray Settings" width="100%" />
   </p>
 </details>
 
 ---
 
-## Features
+## Key Features
 
-- **Zero-config auto-mapping:** Reads `loginusers.vdf`, `libraryfolders.vdf`, and each game's `LastOwner` from `appmanifest_*.acf` — automatically maps your entire library out of the box (with per-game overrides anytime).
-- **1-click Windows Search & Desktop shortcuts:** Generates native `.lnk` shortcuts with converted `.ico` icons from Steam's artwork cache, and safely backs up duplicate Steam `.url` shortcuts so Windows Search stays clean.
-- **Silent account switching (`-silent`):** Gracefully shuts down Steam (`steam.exe -shutdown` so cloud saves sync), switches `AutoLoginUser` + `loginusers.vdf`, and restarts Steam silently in the tray directly into `-applaunch <appid>`.
-- **0 MB RAM while gaming:** Smart shortcuts hit a pure headless Rust CLI fast path (`--launch <appid>`) before any UI or WebView2 initializes, then exit immediately.
-- **Optional lightweight system tray:** Native Windows 11 owner-drawn dark right-click tray menu (~4 MB RAM, 0 MB WebView2 when the window is closed) with **Switch Account** and **Quick Launch** submenus.
-- **No passwords ever stored:** Uses Steam's own local "Remember me" login sessions.
+- **Zero-config per-game account mapping:** Reads Steam's `loginusers.vdf`, `libraryfolders.vdf`, and each installed game's `LastOwner` (`appmanifest_*.acf`) to auto-assign every game to its Steam account out of the box (with manual overrides anytime).
+- **1-click Windows Search & Desktop shortcuts:** Generates native Windows `.lnk` shortcuts with each game's real `.ico` icon extracted from Steam's artwork cache, and safely backs up duplicate Steam `.url` shortcuts so Windows Search stays clutter-free.
+- **Silent account switching (`-silent`):** Gracefully closes Steam (`steam.exe -shutdown` so Steam Cloud saves sync), switches `AutoLoginUser` + `loginusers.vdf`, and relaunches Steam silently in the tray directly into `-applaunch <appid>` with no Store/News popup.
+- **0 MB RAM while gaming:** Smart shortcuts run a pure headless Rust CLI fast path (`--launch <appid>`) without initializing WebView2 or any background daemon, then exit immediately.
+- **Optional native Windows 11 system tray:** Lightweight owner-drawn dark right-click tray menu (`~4 MB` RAM, WebView2 destroyed on window close) with **Switch Account** and **Quick Launch** submenus.
+- **Portable & password-free:** Single `~4 MB` `.exe`, no installer, no `.NET` runtime, and zero passwords or Steam Guard tokens ever handled.
 
 ---
 
 ## Download & Quick Start
 
-1. Download **`Switchblade.exe`** from the [latest release](https://github.com/rohKane/Switchblade/releases/latest). It's a single portable `~4 MB` executable — no installer needed.
-2. Put `Switchblade.exe` in a folder where it can stay, and open it.
-3. Click **Sync All to Windows Search** (or toggle individual games for **Windows Search**, **Desktop**, or **Tray**).
-4. Press **`Win`**, type any game name, and press **Enter**.
+1. Download **`Switchblade.exe`** from the [latest release](https://github.com/rohKane/Switchblade/releases/latest) (single portable `~4 MB` executable, no installer needed).
+2. Place `Switchblade.exe` in a permanent folder and run it.
+3. Click **Sync All to Search** (or toggle **Windows Search**, **Desktop**, or **Tray** per game).
+4. Press **`Win`**, type any game name, and press **Enter** — Switchblade handles switching accounts and launching automatically.
 
-> **"Windows protected your PC"?** `Switchblade.exe` isn't code-signed yet, so Windows SmartScreen may warn on new downloads. Click **More info › Run anyway**, verify the SHA-256 on the release page, or build it yourself below.
+> **"Windows protected your PC"?** `Switchblade.exe` is an unsigned open-source indie binary, so Windows SmartScreen may warn on first download. Click **More info › Run anyway**, verify the SHA-256 checksum on the release page, or compile it yourself below.
 
 ### Prerequisite
-Sign into each Steam account once in Steam with **"Remember me"** checked so Steam stores its own encrypted session token locally.
+Sign into each Steam account once in Steam with **"Remember me"** enabled so Steam keeps its own encrypted session token locally.
 
 ---
 
 ## CLI Usage
 
-Every generated shortcut calls `Switchblade.exe` directly in headless Rust mode (no window, no WebView2):
+Every generated shortcut calls `Switchblade.exe` in headless Rust mode (no UI window, no WebView2):
 
 ```powershell
 # Auto-switch to the game's assigned Steam account (if needed) and launch
 Switchblade.exe --launch 3059520
 
 # Override account for a specific launch
-Switchblade.exe --launch 3059520 --account my_second_account
+Switchblade.exe --launch 3059520 --account f1_racing
 
 # Switch active Steam account silently without launching a game
-Switchblade.exe --switch my_main_account
+Switchblade.exe --switch apex_main
 
 # Start directly in the system tray (~4 MB RAM, no UI window)
 Switchblade.exe --background
@@ -89,9 +89,29 @@ Switchblade.exe --background
 
 | State | RAM |
 |---|---|
-| **Gaming (via Windows Search / Desktop shortcut)** | **0 MB** (exits immediately after starting Steam) |
-| **Idle in system tray (window closed)** | **~4 MB** (pure Rust; WebView2 is destroyed on close) |
+| **Gaming (launched via Windows Search / Desktop shortcut)** | **0 MB** (pure Rust fast path exits immediately) |
+| **Idle in system tray (window closed)** | **~4 MB** (WebView2 is destroyed on close) |
 | **Manager UI open** | ~25–30 MB Rust + Windows Edge WebView2 |
+
+---
+
+## FAQ
+
+### Is Switchblade VAC-safe?
+**Yes.** Switchblade never injects into Steam or any game, never hooks processes, and never modifies game files. It only runs Steam's standard `-shutdown` and `-silent -applaunch <appid>` commands and updates Steam's own `AutoLoginUser` setting.
+
+### Does Switchblade store my Steam password or Steam Guard codes?
+**No.** Switchblade never asks for, reads, or stores passwords, Steam Guard codes, or auth tokens. It relies strictly on Steam's own built-in *"Remember me"* sessions (`HKCU\Software\Valve\Steam\AutoLoginUser` and `config\loginusers.vdf`, creating a `.bak` backup before its first edit).
+
+### Why use this instead of Steam Family Sharing / Steam Families?
+Many major publishers (such as **EA Sports / F1**, **Rockstar**, and **Ubisoft**) opt out of Steam Family Sharing because of third-party account linking. Switchblade solves that seamlessly by switching to the owning Steam account automatically whenever you launch those games.
+
+### How is Switchblade different from TcNo Account Switcher or Playnite?
+- **Vs. TcNo Account Switcher:** Switchblade is a single `~4 MB` Rust portable executable focused specifically on **per-game auto-switching** — it auto-detects game owners from Steam manifests and creates Windows Search shortcuts in one click without manually crafting SteamID64 CLI flags.
+- **Vs. Playnite:** You don't need to install or keep a separate full-size launcher open — launch straight from Windows Search or your Desktop with **0 MB RAM** while playing.
+
+### What happens to my existing Steam Start Menu shortcuts?
+When **Hide duplicate Steam shortcuts** is enabled (on by default), Switchblade safely **moves** duplicate Steam `.url` shortcuts to `%LOCALAPPDATA%\Switchblade\steam-shortcuts-backup\` (leaving `Steam.lnk` untouched). Disabling the toggle or removing a shortcut restores the original `.url` automatically.
 
 ---
 
@@ -107,14 +127,6 @@ npm run tauri build -- --no-bundle
 ```
 
 The standalone executable is output to `src-tauri\target\release\Switchblade.exe`.
-
----
-
-## Privacy & Safety
-
-- Never reads, asks for, or stores Steam passwords, Steam Guard codes, or auth tokens.
-- Only reads/updates standard local Steam config (`HKCU\Software\Valve\Steam\AutoLoginUser` and `config\loginusers.vdf`, creating a `.bak` backup on first edit).
-- All Switchblade settings, converted `.ico` icons, and backed-up Steam `.url` shortcuts live locally in `%LOCALAPPDATA%\Switchblade`.
 
 ## License
 
